@@ -158,7 +158,7 @@ Initial scope should prioritize one reproducible path, such as a small COBOL bat
 
 ## 5. Supported modernization workflow
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     A[Connect GitHub repository or upload files] --> B[Select module and immutable source revision]
     B --> C[Inventory, parse and inspect dependencies]
@@ -174,7 +174,7 @@ flowchart TD
     K --> L[Human review and decision]
     L -->|Edit / reject| M[Revise or close proposal]
     L -->|Approve| N[Export patch or create draft pull request]
-\`\`\`
+```
 
 The workflow is module-scoped. A repository can be the intake mechanism, but the initial modernization and evaluation should operate on a selected module with clearly defined inputs and outputs.
 
@@ -184,7 +184,7 @@ The workflow is module-scoped. A repository can be the intake mechanism, but the
 
 ### 6.1 Logical architecture
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     U[Engineer / Reviewer] --> UI[Next.js Web Application]
     UI --> API[FastAPI Application]
@@ -207,7 +207,7 @@ flowchart TB
     ORCH --> ART[Evidence and Artifact Storage]
     VERIFY --> ART
     API --> AUDIT[Audit Events]
-\`\`\`
+```
 
 ### 6.2 Service boundaries
 
@@ -269,7 +269,7 @@ Do not add a technology merely for presentation value. Every dependency should h
 
 A proposed monorepo layout:
 
-\`\`\`text
+```text
 legacyiq/
 ├── apps/
 │   └── web/                    # Next.js frontend
@@ -305,7 +305,7 @@ legacyiq/
 ├── CODE_OF_CONDUCT.md
 ├── LICENSE
 └── README.md
-\`\`\`
+```
 
 This is a target structure, not a claim that all directories and services have already been implemented.
 
@@ -319,11 +319,11 @@ Verification is the product's central differentiator.
 
 Each check should have one of the following explicit states:
 
-- \`passed\`: the defined check ran and met its acceptance condition.
-- \`failed\`: the check ran and did not meet its acceptance condition.
-- \`not_run\`: the check was not executed.
-- \`inconclusive\`: the check ran but could not establish a reliable result.
-- \`blocked\`: the check could not run because a prerequisite failed.
+- `passed`: the defined check ran and met its acceptance condition.
+- `failed`: the check ran and did not meet its acceptance condition.
+- `not_run`: the check was not executed.
+- `inconclusive`: the check ran but could not establish a reliable result.
+- `blocked`: the check could not run because a prerequisite failed.
 
 Never convert missing evidence into a pass.
 
@@ -451,26 +451,26 @@ Install the following before development:
 
 ### Clone the repository
 
-\`\`\`bash
+```bash
 git clone https://github.com/mohammedrehan143/legacyIQ.git
 cd legacyIQ
-\`\`\`
+```
 
 ### Environment setup
 
 Copy the example environment file and populate values locally:
 
-\`\`\`bash
+```bash
 cp .env.example .env
-\`\`\`
+```
 
-Never commit \`.env\` or real credentials.
+Never commit `.env` or real credentials.
 
 ### Planned development commands
 
 The exact commands should be updated once the corresponding application packages and scripts exist.
 
-\`\`\`bash
+```bash
 # Frontend
 cd apps/web
 npm install
@@ -488,7 +488,7 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 uvicorn app.main:app --reload
-\`\`\`
+```
 
 Do not assume these commands are runnable until the corresponding files have been committed and validated.
 
@@ -496,9 +496,9 @@ Do not assume these commands are runnable until the corresponding files have bee
 
 ## 12. Configuration
 
-A future \`.env.example\` should document configuration names without containing secrets. Suggested variables:
+A future `.env.example` should document configuration names without containing secrets. Suggested variables:
 
-\`\`\`dotenv
+```dotenv
 # Application
 APP_ENV=development
 APP_NAME=LegacyIQ
@@ -537,7 +537,7 @@ EXECUTION_MEMORY_LIMIT_MB=512
 EXECUTION_CPU_LIMIT=1
 MAX_REPAIR_ATTEMPTS=2
 MAX_SOURCE_FILE_BYTES=1048576
-\`\`\`
+```
 
 Use the secret manager appropriate to the deployment environment. Variable names and authentication flows must be aligned with the chosen providers before implementation. Never place secrets in frontend-exposed variables.
 
@@ -549,25 +549,25 @@ The following is an initial resource-oriented API proposal. It is not a claim th
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| \`POST\` | \`/api/v1/projects\` | Create a project |
-| \`GET\` | \`/api/v1/projects\` | List authorized projects |
-| \`POST\` | \`/api/v1/integrations/github/installations\` | Begin GitHub installation flow |
-| \`POST\` | \`/api/v1/repositories/import\` | Import an authorized repository revision |
-| \`POST\` | \`/api/v1/uploads\` | Create a source upload |
-| \`POST\` | \`/api/v1/modules/discover\` | Discover candidate modules |
-| \`GET\` | \`/api/v1/modules/{module_id}\` | Retrieve module details |
-| \`POST\` | \`/api/v1/analyses\` | Start a module analysis |
-| \`POST\` | \`/api/v1/modernizations\` | Generate a candidate implementation |
-| \`POST\` | \`/api/v1/verification-runs\` | Start verification |
-| \`GET\` | \`/api/v1/jobs/{job_id}\` | Retrieve job status |
-| \`GET\` | \`/api/v1/verification-runs/{run_id}\` | Retrieve verification results |
-| \`GET\` | \`/api/v1/evidence/{evidence_id}\` | Retrieve evidence metadata |
-| \`POST\` | \`/api/v1/reviews/{review_id}/decision\` | Record reviewer decision |
-| \`POST\` | \`/api/v1/exports/github-pull-requests\` | Create an approved draft PR |
+| `POST` | `/api/v1/projects` | Create a project |
+| `GET` | `/api/v1/projects` | List authorized projects |
+| `POST` | `/api/v1/integrations/github/installations` | Begin GitHub installation flow |
+| `POST` | `/api/v1/repositories/import` | Import an authorized repository revision |
+| `POST` | `/api/v1/uploads` | Create a source upload |
+| `POST` | `/api/v1/modules/discover` | Discover candidate modules |
+| `GET` | `/api/v1/modules/{module_id}` | Retrieve module details |
+| `POST` | `/api/v1/analyses` | Start a module analysis |
+| `POST` | `/api/v1/modernizations` | Generate a candidate implementation |
+| `POST` | `/api/v1/verification-runs` | Start verification |
+| `GET` | `/api/v1/jobs/{job_id}` | Retrieve job status |
+| `GET` | `/api/v1/verification-runs/{run_id}` | Retrieve verification results |
+| `GET` | `/api/v1/evidence/{evidence_id}` | Retrieve evidence metadata |
+| `POST` | `/api/v1/reviews/{review_id}/decision` | Record reviewer decision |
+| `POST` | `/api/v1/exports/github-pull-requests` | Create an approved draft PR |
 
 ### API standards
 
-- Version endpoints under \`/api/v1\`.
+- Version endpoints under `/api/v1`.
 - Validate request and response schemas.
 - Enforce object-level authorization.
 - Use pagination for collection endpoints.
@@ -585,22 +585,22 @@ Proposed core entities:
 
 | Entity | Important fields |
 |---|---|
-| \`organizations\` | id, name, plan, created_at |
-| \`users\` | id, identity_provider_id, email, status |
-| \`organization_members\` | organization_id, user_id, role |
-| \`projects\` | id, organization_id, name, created_by |
-| \`repository_connections\` | id, project_id, provider, installation_id, status |
-| \`source_revisions\` | id, project_id, repository_url, commit_sha, digest |
-| \`modules\` | id, revision_id, path, language, module_type |
-| \`analysis_runs\` | id, module_id, model_id, prompt_version, status |
-| \`modernization_runs\` | id, module_id, target_language, candidate_digest, status |
-| \`verification_runs\` | id, modernization_run_id, runner_image, status |
-| \`test_cases\` | id, verification_run_id, input_digest, result |
-| \`mismatches\` | id, verification_run_id, category, details |
-| \`evidence_artifacts\` | id, verification_run_id, storage_key, digest |
-| \`reviews\` | id, modernization_run_id, reviewer_id, decision |
-| \`audit_events\` | id, organization_id, actor_id, action, timestamp |
-| \`jobs\` | id, project_id, job_type, state, idempotency_key |
+| `organizations` | id, name, plan, created_at |
+| `users` | id, identity_provider_id, email, status |
+| `organization_members` | organization_id, user_id, role |
+| `projects` | id, organization_id, name, created_by |
+| `repository_connections` | id, project_id, provider, installation_id, status |
+| `source_revisions` | id, project_id, repository_url, commit_sha, digest |
+| `modules` | id, revision_id, path, language, module_type |
+| `analysis_runs` | id, module_id, model_id, prompt_version, status |
+| `modernization_runs` | id, module_id, target_language, candidate_digest, status |
+| `verification_runs` | id, modernization_run_id, runner_image, status |
+| `test_cases` | id, verification_run_id, input_digest, result |
+| `mismatches` | id, verification_run_id, category, details |
+| `evidence_artifacts` | id, verification_run_id, storage_key, digest |
+| `reviews` | id, modernization_run_id, reviewer_id, decision |
+| `audit_events` | id, organization_id, actor_id, action, timestamp |
+| `jobs` | id, project_id, job_type, state, idempotency_key |
 
 ### Data integrity requirements
 
